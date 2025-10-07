@@ -1,0 +1,38 @@
+<div class="success-container">
+  <h2>📋 Submitted User Data</h2>
+
+  <button class="add-btn" (click)="addNew()">➕ Add New</button>
+
+  <div *ngIf="submissions.length === 0" class="empty-state">
+    <p>No submissions found.</p>
+  </div>
+
+  <table *ngIf="submissions.length > 0" class="data-table">
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Full Name</th>
+        <th>Email</th>
+        <th>Mobile</th>
+        <th>Submitted At</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let sub of submissions; let i = index">
+        <td>{{ i + 1 }}</td>
+        <td>{{ sub.data.fullName }}</td>
+        <td>{{ sub.data.email }}</td>
+        <td>{{ sub.data.mobile }}</td>
+        <td>{{ sub.submittedAt | date:'short' }}</td>
+        <td>
+          <button (click)="editSubmission(sub)">✏️ Edit</button>
+          <button (click)="deleteSubmission(sub)">🗑️ Delete</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+  <div class="form-navigation">
+    <button class="back-btn" (click)="goToForm()">List</button>
+</div>
+

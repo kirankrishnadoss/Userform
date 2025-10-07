@@ -1,0 +1,17 @@
+
+<div class="container">
+  <h2>API Integration Demo</h2>
+
+  <button (click)="addUser()">➕ Add User</button>
+
+  <div *ngIf="loading">⏳ Loading users...</div>
+  <div *ngIf="errorMessage" class="error">❌ {{ errorMessage }}</div>
+
+  <ul *ngIf="!loading && users.length > 0">
+    <li *ngFor="let user of users">
+      {{ user.name }} - {{ user.email }}
+    </li>
+  </ul>
+
+  <p *ngIf="!loading && users.length === 0">No users found.</p>
+</div>

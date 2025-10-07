@@ -1,0 +1,541 @@
+/* Google Font Import - Poppins */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #4070f4 0%, #3a5fd9 100%);
+}
+
+/* Wrapper CSS for Angular component structure */
+.user-form {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    width: 100%;
+}
+
+.user-form main {
+    width: 100%;
+    max-width: 900px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+}
+
+app-form {
+    width: 100%;
+    max-width: 900px;
+    display: block;
+    margin: 0 auto;
+}
+
+.container {
+    position: relative;
+    max-width: 900px;
+    width: 100%;
+    background: #fff;
+    border-radius: 12px;
+    padding: 30px;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.15);
+    margin: 40px auto 0 auto;
+}
+
+.container header {
+    font-size: 28px;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 30px;
+}
+
+.container form {
+    position: relative;
+    min-height: 600px;
+    overflow: hidden;
+}
+
+/* FIXED: Base state for all form steps */
+.container form .form {
+    position: absolute;
+    background: #fff;
+    transition: 0.3s ease;
+    width: 100%;
+    left: 0;
+    top: 0;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateX(100%);
+}
+
+/* FIXED: Show first form by default */
+.container form .form.first {
+    transform: translateX(-100%);
+}
+
+/* FIXED: Active state - works with [class.secActive]="step === 1" */
+.container form .form.secActive {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateX(0);
+}
+
+/* FIXED: When second form is NOT active, slide it to the right */
+.container form .form.second:not(.secActive) {
+    opacity: 0;
+    pointer-events: none;
+    transform: translateX(100%);
+}
+
+/* FIXED: When first form is NOT active, slide it to the left */
+.container form .form.first:not(.secActive) {
+    opacity: 0;
+    pointer-events: none;
+    transform: translateX(-100%);
+}
+
+.container form .title {
+    display: block;
+    font-size: 18px;
+    font-weight: 500;
+    color: #666;
+    margin-bottom: 16px;
+}
+
+.container form .fields {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 25px;
+}
+
+.container form .input-field {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+.input-field label {
+    font-size: 14px;
+    font-weight: 500;
+    color: #2e2e2e;
+    margin-bottom: 8px;
+}
+
+.input-field input,
+.input-field select {
+    outline: none;
+    font-size: 14px;
+    font-weight: 400;
+    color: #333;
+    border-radius: 8px;
+    border: 1px solid #d1d5db;
+    padding: 12px 15px;
+    transition: all 0.3s ease;
+    width: 100%;
+    background: #fff;
+}
+
+.input-field input:focus,
+.input-field select:focus {
+    border-color: #4070f4;
+    box-shadow: 0 0 0 3px rgba(64, 112, 244, 0.1);
+}
+
+.input-field input::placeholder {
+    color: #aaa;
+}
+
+.input-field select {
+    color: #707070;
+    cursor: pointer;
+}
+
+.details.personal,
+.details.ID,
+.details.address,
+.details.family {
+    margin-bottom: 30px;
+}
+
+.form button,
+.buttons button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 48px;
+    max-width: 200px;
+    border: none;
+    outline: none;
+    color: #fff;
+    border-radius: 8px;
+    background: #4070f4;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    gap: 8px;
+    padding: 0 20px;
+}
+
+.form button {
+    width: auto;
+    margin-top: 10px;
+}
+
+.buttons button.submitBtn {
+    width: auto;
+}
+
+.form button:hover,
+.buttons button:hover {
+    background: #265df2;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(64, 112, 244, 0.4);
+}
+
+.form button i,
+.buttons button i,
+.backBtn i {
+    font-size: 18px;
+}
+
+.buttons {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 25px;
+}
+
+.buttons .backBtn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #fff;
+    background: #6c757d;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    height: 48px;
+}
+
+.buttons .backBtn:hover {
+    background: #5a6268;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(108, 117, 125, 0.4);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .container {
+        padding: 20px;
+    }
+
+    .container header {
+        font-size: 24px;
+        margin-bottom: 20px;
+    }
+
+    .container form {
+        min-height: 700px;
+    }
+
+    .container form .fields {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .container form .title {
+        font-size: 16px;
+    }
+}
+
+@media (max-width: 480px) {
+    .container form {
+        min-height: 800px;
+    }
+
+    .container form .fields {
+        grid-template-columns: 1fr;
+    }
+
+    .form button,
+    .buttons button {
+        max-width: 100%;
+    }
+
+    .buttons {
+        flex-direction: column-reverse;
+        gap: 15px;
+    }
+
+    .buttons .backBtn,
+    .buttons .submitBtn {
+        width: 100%;
+        max-width: 100%;
+        justify-content: center;
+    }
+}
+
+.required {
+  color: #f44336;
+  margin-left: 2px;
+  font-weight: bold;
+}
+
+.error {
+  color: #f44336;
+  font-size: 12px;
+  margin-top: 4px;
+  display: block;
+}
+
+.input-field input.ng-invalid.ng-touched,
+.input-field select.ng-invalid.ng-touched {
+  border-color: #f44336;
+}
+
+.input-field input.ng-valid.ng-touched,
+.input-field select.ng-valid.ng-touched {
+  border-color: #4caf50;
+}
+
+/* Add this to your user-form.css file */
+
+/* SUCCESS PAGE STYLES */
+.success-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 2rem;
+}
+
+.success-container {
+  background: white;
+  border-radius: 20px;
+  padding: 3rem 2rem;
+  max-width: 600px;
+  width: 100%;
+  text-align: center;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  animation: slideUp 0.5s ease-out;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.success-icon {
+  margin: 0 auto 2rem;
+  width: 120px;
+  height: 120px;
+}
+
+.checkmark {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  display: block;
+  stroke-width: 3;
+  stroke: #4CAF50;
+  stroke-miterlimit: 10;
+  box-shadow: inset 0 0 0 #4CAF50;
+  animation: fill 0.4s ease-in-out 0.4s forwards, scale 0.3s ease-in-out 0.9s both;
+}
+
+.checkmark-circle {
+  stroke-dasharray: 166;
+  stroke-dashoffset: 166;
+  stroke-width: 3;
+  stroke-miterlimit: 10;
+  stroke: #4CAF50;
+  fill: none;
+  animation: stroke 0.6s cubic-bezier(0.65, 0, 0.45, 1) forwards;
+}
+
+.checkmark-check {
+  transform-origin: 50% 50%;
+  stroke-dasharray: 48;
+  stroke-dashoffset: 48;
+  stroke: #4CAF50;
+  animation: stroke 0.3s cubic-bezier(0.65, 0, 0.45, 1) 0.8s forwards;
+}
+
+@keyframes stroke {
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes scale {
+  0%, 100% {
+    transform: none;
+  }
+  50% {
+    transform: scale3d(1.1, 1.1, 1);
+  }
+}
+
+@keyframes fill {
+  100% {
+    box-shadow: inset 0 0 0 60px #4CAF50;
+  }
+}
+
+.success-title {
+  margin: 0 0 1rem;
+  color: #333;
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.success-message {
+  margin: 0 0 2rem;
+  color: #666;
+  font-size: 1.1rem;
+  line-height: 1.6;
+}
+
+.success-info {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.info-box {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 1.5rem 2rem;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 150px;
+}
+
+.info-label {
+  font-size: 0.9rem;
+  opacity: 0.9;
+  font-weight: 500;
+}
+
+.info-value {
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.success-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.btn {
+  padding: 0.75rem 1.5rem;
+  border: none;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  transition: all 0.3s ease;
+  text-decoration: none;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+}
+
+.btn-secondary {
+  background: white;
+  color: #667eea;
+  border: 2px solid #667eea;
+}
+
+.btn-secondary:hover {
+  background: #f8f9ff;
+  transform: translateY(-2px);
+}
+
+.btn-large {
+  padding: 1rem 2rem;
+  font-size: 1.1rem;
+}
+
+.icon {
+  font-size: 1.3rem;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .success-page {
+    padding: 1rem;
+  }
+
+  .success-container {
+    padding: 2rem 1.5rem;
+  }
+
+  .success-title {
+    font-size: 1.5rem;
+  }
+
+  .success-message {
+    font-size: 1rem;
+  }
+
+  .success-icon {
+    width: 100px;
+    height: 100px;
+  }
+
+  .checkmark {
+    width: 100px;
+    height: 100px;
+  }
+
+  .info-value {
+    font-size: 1.5rem;
+  }
+}
+
+/* Form wrapper styles */
+.form-wrapper {
+  /* Add any specific styles for your form wrapper if needed */
+  background: white;
+  border-radius: 12px;
+  padding: 2rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}

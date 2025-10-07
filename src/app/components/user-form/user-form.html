@@ -1,0 +1,296 @@
+<div class="container">
+  <!-- Edit Mode Indicator -->
+  @if (editMode) {
+    <div class="edit-mode-banner">
+      <span class="edit-icon">✏️</span>
+      <span>Editing Submission</span>
+      <button type="button" class="cancel-edit-btn" (click)="cancelEdit()">Cancel Edit</button>
+    </div>
+  }
+
+  <header>{{ editMode ? 'Edit Registration' : 'Registration' }}</header>
+
+  @if (userForm) {
+    <form [formGroup]="userForm" (ngSubmit)="onSubmit()">
+      <!-- Step 1 -->
+      <div class="form first" [class.secActive]="step === 1">
+        <div class="details personal">
+          <span class="title">Personal Details</span>
+          <div class="fields">
+            <div class="input-field">
+              <label>Full Name <span class="required">*</span></label>
+              <input type="text" formControlName="fullName" placeholder="Enter your name" />
+              @if (hasError('fullName')) {
+                <div class="error">{{ getError('fullName') }}</div>
+              }
+            </div>
+
+            <div class="input-field">
+              <label>Date of Birth <span class="required">*</span></label>
+              <input type="date" formControlName="dob" />
+              @if (hasError('dob')) {
+                <div class="error">{{ getError('dob') }}</div>
+              }
+            </div>
+
+            <div class="input-field">
+              <label>Email <span class="required">*</span></label>
+              <input type="email" formControlName="email" placeholder="Enter your email" />
+              @if (hasError('email')) {
+                <div class="error">{{ getError('email') }}</div>
+              }
+            </div>
+
+            <div class="input-field">
+              <label>Mobile <span class="required">*</span></label>
+              <input type="number" formControlName="mobile" placeholder="Enter mobile number" maxlength="10" />
+              @if (hasError('mobile')) {
+                <div class="error">{{ getError('mobile') }}</div>
+              }
+            </div>
+
+            <div class="input-field">
+              <label>Gender <span class="required">*</span></label>
+              <select formControlName="gender">
+                <option value="" disabled selected>Select gender</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="Others">Others</option>
+              </select>
+              @if (hasError('gender')) {
+                <div class="error">{{ getError('gender') }}</div>
+              }
+            </div>
+
+            <div class="input-field">
+              <label>Occupation <span class="required">*</span></label>
+              <input type="text" formControlName="occupation" placeholder="Enter your occupation" />
+              @if (hasError('occupation')) {
+                <div class="error">{{ getError('occupation') }}</div>
+              }
+            </div>
+          </div>
+        </div>
+
+        <div class="details ID">
+          <span class="title">Identity Details</span>
+          <div class="fields">
+            <div class="input-field">
+              <label>ID Type <span class="required">*</span></label>
+              <input type="text" formControlName="idType" placeholder="Enter ID type" />
+              @if (hasError('idType')) {
+                <div class="error">{{ getError('idType') }}</div>
+              }
+            </div>
+
+            <div class="input-field">
+              <label>ID Number <span class="required">*</span></label>
+              <input type="number" formControlName="idNumber" placeholder="Enter ID number" />
+              @if (hasError('idNumber')) {
+                <div class="error">{{ getError('idNumber') }}</div>
+              }
+            </div>
+
+            <div class="input-field">
+              <label>Issued Authority <span class="required">*</span></label>
+              <input type="text" formControlName="issuedAuthority" />
+              @if (hasError('issuedAuthority')) {
+                <div class="error">{{ getError('issuedAuthority') }}</div>
+              }
+            </div>
+
+            <div class="input-field">
+              <label>Issued State <span class="required">*</span></label>
+              <input type="text" formControlName="issuedState" />
+              @if (hasError('issuedState')) {
+                <div class="error">{{ getError('issuedState') }}</div>
+              }
+            </div>
+
+            <div class="input-field">
+              <label>Issued Date <span class="required">*</span></label>
+              <input type="date" formControlName="issuedDate" />
+              @if (hasError('issuedDate')) {
+                <div class="error">{{ getError('issuedDate') }}</div>
+              }
+            </div>
+
+            <div class="input-field">
+              <label>Expiry Date <span class="required">*</span></label>
+              <input type="date" formControlName="expiryDate" />
+              @if (hasError('expiryDate')) {
+                <div class="error">{{ getError('expiryDate') }}</div>
+              }
+            </div>
+          </div>
+
+          <div>
+            <button type="button" class="nextBtn" (click)="goNext(2)">
+            Next
+          </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 2 -->
+      <div class="form second" [class.secActive]="step === 2">
+        <div class="details address">
+          <span class="title">Address Details</span>
+          <div class="fields">
+            <div class="input-field">
+              <label>Address Type <span class="required">*</span></label>
+              <input type="text" formControlName="addressType" placeholder="e.g., Permanent" />
+              @if (hasError('addressType')) {
+                <div class="error">{{ getError('addressType') }}</div>
+              }
+            </div>
+
+            <div class="input-field">
+              <label>Nationality <span class="required">*</span></label>
+              <input type="text" formControlName="nationality" />
+              @if (hasError('nationality')) {
+                <div class="error">{{ getError('nationality') }}</div>
+              }
+            </div>
+
+            <div class="input-field">
+              <label>State <span class="required">*</span></label>
+              <input type="text" formControlName="state" />
+              @if (hasError('state')) {
+                <div class="error">{{ getError('state') }}</div>
+              }
+            </div>
+
+            <div class="input-field">
+              <label>District <span class="required">*</span></label>
+              <input type="text" formControlName="district" />
+              @if (hasError('district')) {
+                <div class="error">{{ getError('district') }}</div>
+              }
+            </div>
+
+            <div class="input-field">
+              <label>Block Number <span class="required">*</span></label>
+              <input type="number" formControlName="blockNumber" min="1" />
+              @if (hasError('blockNumber')) {
+                <div class="error">{{ getError('blockNumber') }}</div>
+              }
+            </div>
+
+            <div class="input-field">
+              <label>Ward Number <span class="required">*</span></label>
+              <input type="number" formControlName="wardNumber" min="1" />
+              @if (hasError('wardNumber')) {
+                <div class="error">{{ getError('wardNumber') }}</div>
+              }
+            </div>
+          </div>
+        </div>
+
+        <div class="details family">
+          <span class="title">Family Details</span>
+          <div class="fields">
+            <div class="input-field">
+              <label>Father Name <span class="required">*</span></label>
+              <input type="text" formControlName="fatherName" />
+              @if (hasError('fatherName')) {
+                <div class="error">{{ getError('fatherName') }}</div>
+              }
+            </div>
+
+            <div class="input-field">
+              <label>Mother Name <span class="required">*</span></label>
+              <input type="text" formControlName="motherName" />
+              @if (hasError('motherName')) {
+                <div class="error">{{ getError('motherName') }}</div>
+              }
+            </div>
+
+            <div class="input-field">
+              <label>Grandfather</label>
+              <input type="text" formControlName="grandFather" />
+            </div>
+
+            <div class="input-field">
+              <label>Spouse Name</label>
+              <input type="text" formControlName="spouseName" />
+            </div>
+
+            <div class="input-field">
+              <label>Father in Law</label>
+              <input type="text" formControlName="fatherInLaw" />
+            </div>
+
+            <div class="input-field">
+              <label>Mother in Law</label>
+              <input type="text" formControlName="motherInLaw" />
+            </div>
+          </div>
+
+          <div class="buttons">
+            <button type="button" class="backBtn" (click)="goBack()">
+              Back
+            </button>
+            <button type="submit" class="submitBtn">
+              {{ editMode ? 'Update' : 'Submit' }}
+            </button>
+          </div>
+        </div>
+      </div>
+    </form>
+  }
+</div>
+
+<style>
+/* Edit Mode Banner Styles */
+.edit-mode-banner {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 12px 20px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  animation: slideDown 0.3s ease-out;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.edit-mode-banner .edit-icon {
+  font-size: 20px;
+}
+
+.edit-mode-banner span {
+  font-weight: 600;
+  font-size: 15px;
+  flex: 1;
+}
+
+.cancel-edit-btn {
+  background: rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: white;
+  padding: 6px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.cancel-edit-btn:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: translateY(-1px);
+}
+</style>
